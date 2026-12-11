@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="postgresql-42.7.15">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/task4/postgresql-42.7.15.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

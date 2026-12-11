@@ -1,0 +1,62 @@
+Departments(abbreviation, _departmentName_)
+abbreviation UNIQUE
+
+Students(_Idnr_, studentName, program, login)
+program -> StudenProgram(programName)
+
+Branches(_branchName_, _program_,)
+program -> Studyprograms.programName
+
+
+BranchesIn(_branchName_, _programName_)
+branchName -> Branch(branchName)
+programName -> Studyprogram(programName)
+
+
+MandatoryBranches(_course_, _branch_, _program_)
+course -> Course.code
+branch, program -> Branches(name, program)
+
+
+MandatoryPrograms(_course_, _program_,)
+course -> Course.code
+program -> Studyprogram.programName
+
+StudentBranches(_student_, branch)
+student -> Student.idnr
+branch  -> Branch.branchName
+
+Studyprograms(_programName_, programAbbreviation)
+programName -> Department.departmentName
+
+
+Courses(_code_, name, credits , department)
+
+LimitedCourses(_code_, capacity)
+code -> Course.code
+
+
+
+courseID -> Course.code
+
+Registered(_student_, _courseID_)
+student -> Student.idnr
+courseID -> Course.code
+
+WaitingList(_student_, _courseID_, position)
+student -> Student.idnr
+courseID -> Course.code
+
+Taken(_student_, _courseID_,  grade)
+student -> Student.idnr
+courseID -> Course.code
+
+preRequesits(_courseID_, _courseReq_)
+courseID -> Course.code
+courseReq -> Course.code
+
+Classifications(_name_)
+
+Classified(_classification_, _course_)
+course -> Course.code
+classification -> Classification.name
